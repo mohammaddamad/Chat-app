@@ -4,7 +4,6 @@ import bcrypt from "bcryptjs";
 import cloudinary from "../lib/cloudinary.js";
 
 // res ریسپاوند
-
 export const signup = async (req,res) => {
     const {fullName,email,password}= req.body;
     try{

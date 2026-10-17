@@ -1,4 +1,4 @@
-import jwt from "jsonwebtoken";;
+import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
 
 export const protectRoute = async (req, res, next) => {
@@ -6,7 +6,9 @@ export const protectRoute = async (req, res, next) => {
     const token = req.cookies.jwt;
 
     if (!token) {
-      return res.status(401).json({ message: "Unauthorized - No Token Provided" });
+      return res
+        .status(401)
+        .json({ message: "Unauthorized - No Token Provided" });
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -14,7 +16,7 @@ export const protectRoute = async (req, res, next) => {
     if (!decoded) {
       return res.status(401).json({ message: "Unauthorized - Invalid Token" });
     }
-    // پیدا کردن یوزر با ایدی اما پسورد اون رو انتخاب نمی کنیم 
+    // پیدا کردن یوزر با ایدی اما پسورد اون رو انتخاب نمی کنیم
     const user = await User.findById(decoded.userId).select("-password");
 
     if (!user) {
