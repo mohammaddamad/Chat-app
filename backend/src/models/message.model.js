@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
-const messageSchema = new mongoose.Schema(
-  {
+const messageSchema = new mongoose.Schema(   
+  { // Define the schema for the Message model
     senderId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
