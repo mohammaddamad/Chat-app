@@ -1,3 +1,4 @@
+//cloudinary code for uploading profile pic
 import { v2 as cloudinary } from "cloudinary";
 
 import { config } from "dotenv";
