@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
 
-const messageSchema = new mongoose.Schema(   
-  { // Define the schema for the Message model
+const messageSchema = new mongoose.Schema(
+  {
+    // Define the schema for the Message model
     senderId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -19,7 +20,7 @@ const messageSchema = new mongoose.Schema(
       type: String,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 const Message = mongoose.model("Message", messageSchema);
