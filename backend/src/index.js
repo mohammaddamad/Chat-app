@@ -9,11 +9,11 @@ import { connectDB } from "./lib/db.js";
 
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
-import { app, server } from "./lib/socket.js";
 
 dotenv.config();
 
-const PORT = process.env.PORT;
+const app = express();
+const PORT = process.env.PORT || process.env.port || 5001;
 const __dirname = path.resolve();
 
 app.use(express.json());
@@ -36,7 +36,7 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-server.listen(PORT, () => {
+app.listen(PORT, () => {
   console.log("server is running on PORT:" + PORT);
   connectDB();
 });
