@@ -38,7 +38,7 @@ const ProfilePage = () => {
                 src={
                   selectedImg ||
                   authUser.profilePic ||
-                  "/frontend/public/avatar.png"
+                  "public/avatar.png"
                 }
                 alt="Profile"
                 className="size-32 rounded-full object-cover border-4 "
